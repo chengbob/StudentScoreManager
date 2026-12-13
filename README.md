@@ -82,12 +82,11 @@ StudentScoreManager/
 
 > 组员姓名请替换为真实信息，并与仓库提交记录保持一致。
 
-| 成员 | 学号 | 负责模块 | 主要文件 | 里程碑 |
+| 成员 | 学号 | 负责模块 | 主要函数 | 里程碑 |
 | --- | --- | --- | --- | --- |
-| 成员 A（组长） | 2023xxxx | 单链表核心、排序、撤销 | `linkedlist.cpp` | M2、M3 |
-| 成员 B | 2023xxxx | 文件读写、数据校验、样例数据 | `fileio.cpp`、`data/` | M2、M3 |
-| 成员 C | 2023xxxx | 统计、排名、预警、界面美化 | `stats.cpp`、`ui.cpp` | M3 |
-| 成员 D | 2023xxxx | 测试、报告、开发日志 | `docs/`、`tests/` | M1、M3 |
+| 成员 A（组长） | 2023xxxx | 单链表核心、撤销栈 | `append`、`findById`、`at`、`hasId`、`removeById`、`insertAt`、`pushDeleted`、`popDeleted` | M2、M3 |
+| 成员 B | 2023xxxx | 文件读写、数据校验 | `parseScore`、`loadFromFile`、`saveToFile`、`exportTranscript` | M2、M3 |
+| 成员 C | 2023xxxx | 计算、排序、统计 | `average`、`failedCount`、`isWarning`、`bestCourse`、`compareStudent`、`sort`、`computeStats`、`rankOf` | M2、M3 |
 
 详细到函数的认领表和每人 6 次提交的计划见 [docs/07_小组分工与贡献表.md](docs/07_小组分工与贡献表.md)。
 
