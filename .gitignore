@@ -1,0 +1,22 @@
+# 编译产物
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+build/
+.tmp/
+
+# IDE / 编辑器
+.vs/
+.vscode/
+.idea/
+*.user
+*.Layout
+
+# 运行时生成
+data/成绩单_*.txt
+data/*.tmp
+
+# 压缩包
+*.zip
