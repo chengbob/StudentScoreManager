@@ -14,7 +14,7 @@
 // =============================================================================
 
 #include "fileio.h"
-
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
@@ -68,10 +68,16 @@ std::string scoreText(double v) {
 //   5) 成功则 value = v，return true。
 //   测试点："85" ✓  "85.5" ✓  "abc" ✗  "120" ✗  "-5" ✗  "85分" ✗
 bool parseScore(const std::string &text, double &value) {
-    (void)text;
-    (void)value;
-    // ---- 在这里实现 ----
-    return false;
+    if (text.empty()) return false;
+
+    char *end = nullptr;
+    double v = std::strtod(text.c_str(), &end);
+    if (end == text.c_str() || *end != '\0') return false;
+    if (!std::isfinite(v)) return false;
+    if (v < 0.0 || v > 100.0) return false;
+
+    value = v;
+    return true;
 }
 
 } // namespace
