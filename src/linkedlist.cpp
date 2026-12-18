@@ -58,9 +58,24 @@ void StudentList::clear() {
 //     5) ++size_;  return true;
 //   思考：为什么不写成“头插法”？头插会让记录顺序反转，文件保存后顺序就乱了。
 bool StudentList::append(const Student &s) {
-    (void)s;
-    // ---- 在这里实现 ----
-    return false;
+    if (hasId(s.id)) {
+        return false; // 学号重复，追加失败
+    }
+
+    Node *node = new Node(s); // 创建新结点
+
+    if (head_ == nullptr) {
+        head_ = node; // 空链表，新结点成为头结点
+    } else {
+        Node *p = head_;
+        while (p->next != nullptr) {
+            p = p->next; // 遍历到最后一个结点
+        }
+        p->next = node; // 将新结点追加到末尾
+    }
+
+    ++size_; // 更新链表大小
+    return true; // 追加成功
 }
 
 // TODO(M2-5) 在指定下标插入（0 表示插在头部）
@@ -84,10 +99,15 @@ bool StudentList::insertAt(int index, const Student &s) {
 //   从头遍历，p->data.id == id 就返回 p，走到 nullptr 返回 nullptr。
 //   注意：返回值是结点指针，调用方要用它修改数据（修改功能就靠这个）。
 Node *StudentList::findById(const string &id) const {
-    (void)id;
-    // ---- 在这里实现 ----
+    Node *p = head_;
+    while(p != nullptr){
+        if(p->data.id == id){
+            return p;//学号匹配，直接返回当前的结点指针
+        }
+        p = p->next;//继续往后找
+    }
     return nullptr;
-}
+} //循环跑完都没找到，返回空指针
 
 // TODO(M2-7) 取第 index 个结点（从 0 开始）
 //   1) index < 0 || index >= size_ → return nullptr;
@@ -95,17 +115,20 @@ Node *StudentList::findById(const string &id) const {
 //   3) 返回该结点。
 //   用途：printAll 分页、insertAt、以及报告里的“按位置访问”。
 Node *StudentList::at(int index) const {
-    (void)index;
-    // ---- 在这里实现 ----
-    return nullptr;
+    if (index < 0 || index >= size_) {
+        return nullptr; // 越界，返回空指针
+    }
+    Node *p = head_;
+    for (int i = 0; i < index; ++i) {
+        p = p->next;
+    }
+    return p;
 }
 
 // TODO(M2-8) 学号是否已存在
 //   一行即可：return findById(id) != nullptr;
 bool StudentList::hasId(const string &id) const {
-    (void)id;
-    // ---- 在这里实现 ----
-    return false;
+    return findById(id) != nullptr;
 }
 
 // TODO(M2-9) 按学号删除（本项目最容易写错的地方）
