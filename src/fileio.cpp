@@ -4,7 +4,7 @@
 //   学号,姓名,班级,高等数学,大学英语,程序设计,数据结构
 // 以 # 开头的行是注释，空行跳过。
 #include "fileio.h"
-
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
@@ -28,7 +28,7 @@ string trim(const string &s) {
     return s.substr(b, e - b + 1);
 }
 
-// 按分隔符切分。注意：要用 for (char c : line) 逐字符扫描，
+// 按分隔符切分字符串
 vector<string> split(const string &line, char sep) {
     vector<string> out;
     string cur;
@@ -53,9 +53,16 @@ string scoreText(double v) {
 
 // 解析一个成绩字符串
 bool parseScore(const string &text, double &value) {
-    (void)text;
-    (void)value;
-    return false;
+    if (text.empty()) return false;
+
+    char *end = nullptr;
+    double v = strtod(text.c_str(), &end);
+    if (end == text.c_str() || *end != '\0') return false;
+    if (!isfinite(v)) return false;
+    if (v < 0.0 || v > 100.0) return false;
+
+    value = v;
+    return true;
 }
 
 } // namespace
