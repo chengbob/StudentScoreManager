@@ -14,6 +14,8 @@
 #include <algorithm>
 #include <map>
 
+using namespace std;
+
 namespace ssm {
 
 // TODO(M3-6) 一次遍历算出全部统计量
@@ -25,7 +27,7 @@ namespace ssm {
 //          s.isWarning() → ++st.warningCount；
 //          每科：累加 average、更新 highest/lowest、按 >=60 统计及格/不及格；
 //          统计“有单科满分”的人数；
-//          用 std::map<std::string, ClassStat> 按班级聚合（科目分、总分、人数、预警数）；
+//          用 map<string, ClassStat> 按班级聚合（科目分、总分、人数、预警数）；
 //          按 s.average() 落到 5 个分段桶里；
 //     4) 遍历结束后再除人数，得到各科平均分与及格率；
 //     5) map 里每个班再除以人数，push_back 进 st.classes，最后按班级名排序。
@@ -44,7 +46,7 @@ Stats computeStats(const StudentList &list) {
 //   3) 同分怎么处理？当前实现是“同分同名次之后顺延占位”，
 //      如果要严格竞赛排名（1,1,3），需要额外判断并列，报告里可以讨论两种做法。
 //   4) 返回 "名次：第 x 名 / 共 y 人"。
-std::string rankOf(const StudentList &list, const std::string &id) {
+string rankOf(const StudentList &list, const string &id) {
     (void)list;
     (void)id;
     // ---- 在这里实现 ----

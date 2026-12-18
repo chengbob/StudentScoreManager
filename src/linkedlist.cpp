@@ -6,7 +6,7 @@
 //   每个结点 Node 里放一份 Student 数据和一个 next 指针。
 //
 // 写法要求（老师会看）：
-//   1) 不使用 std::list / std::forward_list，结点由 new / delete 自己管理；
+//   1) 不使用 list / forward_list，结点由 new / delete 自己管理；
 //   2) 删除时一定要先改 prev->next，再 delete，不能先 delete 再访问；
 //   3) 删除头结点是特殊情况，必须单独处理（head_ = head_->next）；
 //   4) 每次插入 / 删除后维护 size_，避免和实际结点数不一致。
@@ -15,6 +15,8 @@
 #include "linkedlist.h"
 
 #include <cmath>
+
+using namespace std;
 
 namespace ssm {
 
@@ -81,7 +83,7 @@ bool StudentList::insertAt(int index, const Student &s) {
 // TODO(M2-6) 按学号查找
 //   从头遍历，p->data.id == id 就返回 p，走到 nullptr 返回 nullptr。
 //   注意：返回值是结点指针，调用方要用它修改数据（修改功能就靠这个）。
-Node *StudentList::findById(const std::string &id) const {
+Node *StudentList::findById(const string &id) const {
     (void)id;
     // ---- 在这里实现 ----
     return nullptr;
@@ -100,7 +102,7 @@ Node *StudentList::at(int index) const {
 
 // TODO(M2-8) 学号是否已存在
 //   一行即可：return findById(id) != nullptr;
-bool StudentList::hasId(const std::string &id) const {
+bool StudentList::hasId(const string &id) const {
     (void)id;
     // ---- 在这里实现 ----
     return false;
@@ -115,7 +117,7 @@ bool StudentList::hasId(const std::string &id) const {
 //        else prev->next = cur->next;             // 让前驱跨过被删结点
 //     5) removed = cur->data;  delete cur;  --size_;  return true;
 //   常见 bug：忘记第 4 步的头结点特判，导致删头之后 head_ 还指向已释放内存。
-bool StudentList::removeById(const std::string &id, Student &removed) {
+bool StudentList::removeById(const string &id, Student &removed) {
     (void)id;
     (void)removed;
     // ---- 在这里实现 ----
@@ -125,7 +127,7 @@ bool StudentList::removeById(const std::string &id, Student &removed) {
 // TODO(M2-10) 比较两个学生（供排序使用）
 //   要求：a < b 返回 -1，a > b 返回 1，相等返回 0。
 //   按 key 分支：
-//     ID / NAME / CLASS   → 用 std::string::compare
+//     ID / NAME / CLASS   → 用 string::compare
 //     TOTAL               → 比较 a.total() 与 b.total()
 //     COURSE0..COURSE3    → 比较对应科目分数
 //     浮点数比较用 fabs(d) < 1e-9 判等，不要直接用 ==。

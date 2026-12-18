@@ -12,6 +12,8 @@
 
 #include "student.h"
 
+using namespace std;
+
 namespace ssm {
 
 const char *const COURSE_NAMES[COURSE_COUNT] = {"高等数学", "大学英语", "程序设计", "数据结构"};
