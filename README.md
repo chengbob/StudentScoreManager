@@ -84,9 +84,9 @@ StudentScoreManager/
 
 | 成员 | 学号 | 负责模块 | 主要函数 | 里程碑 |
 | --- | --- | --- | --- | --- |
-| 成员 A（组长） | 2023xxxx | 单链表核心、撤销栈 | `append`、`findById`、`at`、`hasId`、`removeById`、`insertAt`、`pushDeleted`、`popDeleted` | M2、M3 |
-| 成员 B | 2023xxxx | 文件读写、数据校验 | `parseScore`、`loadFromFile`、`saveToFile`、`exportTranscript` | M2、M3 |
-| 成员 C | 2023xxxx | 计算、排序、统计 | `average`、`failedCount`、`isWarning`、`bestCourse`、`compareStudent`、`sort`、`computeStats`、`rankOf` | M2、M3 |
+| 程宝博（组长） | 26123613 | 单链表核心、撤销栈 | `append`、`findById`、`at`、`hasId`、`removeById`、`insertAt`、`pushDeleted`、`popDeleted` | M2、M3 |
+| 郑新泰 | 26123707 | 文件读写、数据校验 | `parseScore`、`loadFromFile`、`saveToFile`、`exportTranscript` | M2、M3 |
+| 何彦博 | 26123631 | 计算、排序、统计 | `average`、`failedCount`、`isWarning`、`bestCourse`、`compareStudent`、`sort`、`computeStats`、`rankOf` | M2、M3 |
 
 详细到函数的认领表和每人 6 次提交的计划见 [docs/07_小组分工与贡献表.md](docs/07_小组分工与贡献表.md)。
 
