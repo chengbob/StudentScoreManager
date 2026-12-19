@@ -102,10 +102,46 @@ bool StudentList::removeById(const string &id, Student &removed) {
 
 // 比较两个学生（供排序使用）
 int compareStudent(const Student &a, const Student &b, SortKey key) {
-    (void)a;
-    (void)b;
-    (void)key;
-    return 0;
+    int textCmp = 0;
+    double diff = 0.0;
+
+    switch (key) {
+    case SortKey::ID:
+        textCmp = a.id.compare(b.id);
+        break;
+    case SortKey::NAME:
+        textCmp = a.name.compare(b.name);
+        break;
+    case SortKey::CLASS:
+        textCmp = a.className.compare(b.className);
+        break;
+    case SortKey::TOTAL:
+        diff = a.total() - b.total();
+        break;
+    case SortKey::COURSE0:
+        diff = a.scores[0] - b.scores[0];
+        break;
+    case SortKey::COURSE1:
+        diff = a.scores[1] - b.scores[1];
+        break;
+    case SortKey::COURSE2:
+        diff = a.scores[2] - b.scores[2];
+        break;
+    case SortKey::COURSE3:
+        diff = a.scores[3] - b.scores[3];
+        break;
+    }
+
+    if (textCmp != 0) {
+        return textCmp < 0 ? -1 : 1;
+    }
+    if (fabs(diff) >= 1e-9) {
+        return diff > 0 ? 1 : -1;
+    }
+
+    // 同值时统一按学号升序决出先后，保证多次排序结果可复现。
+    int idCmp = a.id.compare(b.id);
+    return idCmp < 0 ? -1 : (idCmp > 0 ? 1 : 0);
 }
 
 // 就地排序（链表插入排序）
