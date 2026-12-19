@@ -69,10 +69,85 @@ bool parseScore(const string &text, double &value) {
 
 // 从文件加载
 int loadFromFile(const string &path, StudentList &list, string &message) {
-    (void)list;
-    message = "loadFromFile() 尚未实现（src/fileio.cpp）。";
-    (void)path;
-    return -1;
+    ifstream in(path.c_str());
+    if (!in.is_open()) {
+        message = "无法打开文件：" + path + "（请检查路径是否正确）";
+        return -1;
+    }
+
+    list.clear();
+    int lineNo = 0;
+    int loaded = 0;
+    int skipped = 0;
+    ostringstream errors;
+    string line;
+    const int expectedFields = 3 + COURSE_COUNT;
+
+    while (getline(in, line)) {
+        ++lineNo;
+        line = trim(line);
+        if (line.empty() || line[0] == '#') continue;
+
+        vector<string> fields = split(line, ',');
+        if (static_cast<int>(fields.size()) != expectedFields) {
+            ++skipped;
+            errors << "第 " << lineNo << " 行：应有 " << expectedFields
+                   << " 个字段，实际 " << fields.size() << " 个，已跳过\n";
+            continue;
+        }
+
+        if (fields[0].empty() || fields[1].empty() || fields[2].empty()) {
+            ++skipped;
+            errors << "第 " << lineNo << " 行：学号/姓名/班级不能为空，已跳过\n";
+            continue;
+        }
+
+        Student s;
+        s.id = fields[0];
+        s.name = fields[1];
+        s.className = fields[2];
+
+        bool scoresOk = true;
+        for (int i = 0; i < COURSE_COUNT; ++i) {
+            if (!parseScore(fields[3 + i], s.scores[i])) {
+                ++skipped;
+                errors << "第 " << lineNo << " 行：" << COURSE_NAMES[i]
+                       << " 成绩非法（" << fields[3 + i]
+                       << "），应在 0~100 之间，已跳过\n";
+                scoresOk = false;
+                break;
+            }
+        }
+        if (!scoresOk) continue;
+
+        if (list.hasId(s.id)) {
+            ++skipped;
+            errors << "第 " << lineNo << " 行：学号 " << s.id
+                   << " 重复，已跳过\n";
+            continue;
+        }
+
+        if (!list.append(s)) {
+            ++skipped;
+            errors << "第 " << lineNo << " 行：无法加入链表，已跳过\n";
+            continue;
+        }
+        ++loaded;
+    }
+
+    if (loaded == 0) {
+        message = "加载完成：文件中没有有效的学生记录。";
+        return 0;
+    }
+
+    ostringstream summary;
+    summary << "加载完成：成功读取 " << loaded << " 条记录，跳过 " << skipped
+            << " 行异常数据";
+    if (skipped > 0) {
+        summary << '\n' << errors.str();
+    }
+    message = summary.str();
+    return loaded;
 }
 
 // 保存到文件
