@@ -27,22 +27,34 @@ double Student::total() const {
 
 // 平均分
 double Student::average() const {
-    return 0.0;
+    return total() / COURSE_COUNT;
 }
 
 // 不及格门数
 int Student::failedCount() const {
-    return 0;
+    int count = 0;
+    for (int i = 0; i < COURSE_COUNT; ++i) {
+        if (scores[i] < 60.0) {
+            ++count;
+        }
+    }
+    return count;
 }
 
 // 是否触发学业预警
 bool Student::isWarning() const {
-    return false;
+    return failedCount() >= 2 || average() < 60.0;
 }
 
 // 优势科目（成绩最高的科目下标）
 int Student::bestCourse() const {
-    return 0;
+    int best = 0;
+    for (int i = 1; i < COURSE_COUNT; ++i) {
+        if (scores[i] > scores[best]) {
+            best = i;
+        }
+    }
+    return best;
 }
 
 } // namespace ssm
