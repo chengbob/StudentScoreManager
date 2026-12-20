@@ -146,8 +146,40 @@ int compareStudent(const Student &a, const Student &b, SortKey key) {
 
 // 就地排序（链表插入排序）
 void StudentList::sort(SortKey key, bool ascending) {
-    (void)key;
-    (void)ascending;
+    if (head_ == nullptr || head_->next == nullptr) {
+        return;
+    }
+
+    Node *cur = head_;
+    Node *sorted = nullptr;
+    head_ = nullptr;
+
+    while (cur != nullptr) {
+        Node *next = cur->next;
+        Node *prev = nullptr;
+        Node *p = sorted;
+
+        while (p != nullptr) {
+            int cmp = compareStudent(cur->data, p->data, key);
+            bool before = ascending ? (cmp < 0) : (cmp > 0);
+            if (before) {
+                break;
+            }
+            prev = p;
+            p = p->next;
+        }
+
+        if (prev == nullptr) {
+            cur->next = sorted;
+            sorted = cur;
+        } else {
+            cur->next = p;
+            prev->next = cur;
+        }
+        cur = next;
+    }
+
+    head_ = sorted;
 }
 
 // 撤销栈：压入一个被删除的学生
