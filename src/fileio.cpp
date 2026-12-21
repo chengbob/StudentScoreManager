@@ -152,10 +152,68 @@ int loadFromFile(const string &path, StudentList &list, string &message) {
 
 // 保存到文件
 bool saveToFile(const string &path, const StudentList &list, string &message) {
-    (void)path;
-    (void)list;
-    message = "saveToFile() 尚未实现（src/fileio.cpp）。";
-    return false;
+    const string tmpPath = path + ".tmp";
+    ofstream out(tmpPath.c_str());
+    if (!out.is_open()) {
+        message = "无法写入：" + path;
+        return false;
+    }
+
+    out << "# 学生成绩管理系统数据文件（UTF-8 编码，英文逗号分隔）\n";
+    out << "# 学号,姓名,班级";
+    for (int i = 0; i < COURSE_COUNT; ++i) {
+        out << ',' << COURSE_NAMES[i];
+    }
+    out << '\n';
+
+    int written = 0;
+    for (Node *p = list.head(); p != nullptr; p = p->next) {
+        out << p->data.id << ',' << p->data.name << ',' << p->data.className;
+        for (int i = 0; i < COURSE_COUNT; ++i) {
+            out << ',' << scoreText(p->data.scores[i]);
+        }
+        out << '\n';
+        ++written;
+    }
+
+    out.flush();
+    if (!out.good()) {
+        out.close();
+        remove(tmpPath.c_str());
+        message = "保存失败：写入临时文件失败，原文件未改动。";
+        return false;
+    }
+    out.close();
+    if (out.fail()) {
+        remove(tmpPath.c_str());
+        message = "保存失败：关闭临时文件失败，原文件未改动。";
+        return false;
+    }
+
+#ifdef _WIN32
+    if (remove(path.c_str()) != 0) {
+        ifstream exists(path.c_str());
+        if (exists.good()) {
+            exists.close();
+            remove(tmpPath.c_str());
+            message = "保存失败：无法覆盖目标文件 " + path
+                    + "（请检查文件是否被占用）";
+            return false;
+        }
+    }
+#endif
+
+    if (rename(tmpPath.c_str(), path.c_str()) != 0) {
+        remove(tmpPath.c_str());
+        message = "保存失败：无法替换目标文件 " + path
+                + "（请检查文件是否被占用）";
+        return false;
+    }
+
+    ostringstream msg;
+    msg << "保存成功：" << written << " 条记录已写入 " << path;
+    message = msg.str();
+    return true;
 }
 
 // 导出个人成绩单
