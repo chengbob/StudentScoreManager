@@ -5,6 +5,7 @@
 #   mingw32-make run      编译并运行
 #   mingw32-make clean    清理
 #   mingw32-make test     跑自动化测试（需要 python）
+#   mingw32-make unit-test 编译并运行 Student 计算函数的单元测试
 #
 # 如果你的电脑上只有 Dev-C++ / CodeBlocks，也可以直接把 6 个 cpp 文件
 # 建一个工程一起编译；命令行等价写法：
@@ -28,8 +29,13 @@ run: $(TARGET)
 clean:
 	-del /Q $(TARGET) 2>nul
 	-del /Q src\*.o 2>nul
+	-del /Q tests\unit\*.exe 2>nul
 
 test: $(TARGET)
 	python tests/run_tests.py
 
-.PHONY: all run clean test
+unit-test:
+	$(CXX) $(CXXFLAGS) src/student.cpp tests/unit/test_student_calc.cpp -o tests/unit/test_student_calc.exe $(LDFLAGS)
+	./tests/unit/test_student_calc.exe
+
+.PHONY: all run clean test unit-test
