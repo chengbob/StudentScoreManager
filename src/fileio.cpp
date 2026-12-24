@@ -8,6 +8,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
+#include <filesystem>
 #include <sstream>
 #include <vector>
 
@@ -161,11 +162,71 @@ bool saveToFile(const string &path, const StudentList &list, string &message) {
 // 导出个人成绩单
 bool exportTranscript(const string &path, const Student &s, const string &rankInfo,
                       string &message) {
-    (void)path;
-    (void)s;
-    (void)rankInfo;
-    message = "exportTranscript() 尚未实现（src/fileio.cpp）。";
-    return false;
+    ofstream out(filesystem::u8path(path));
+    if (!out.is_open()) {
+        message = "无法写入成绩单：" + path + "（请检查目录是否存在）";
+        return false;
+    }
+
+    const string thick = "══════════════════════════════════════════════";
+    const string thin = "----------------------------------------------";
+
+    out << thick << '\n';
+    out << "                 学 生 成 绩 单\n";
+    out << thick << '\n';
+    out << " 学号：" << s.id << "        姓名：" << s.name << '\n';
+    out << " 班级：" << s.className << '\n';
+    out << thin << '\n';
+
+    for (int i = 0; i < COURSE_COUNT; ++i) {
+        out << " " << COURSE_NAMES[i] << "        " << scoreText(s.scores[i]);
+        if (s.scores[i] < 60.0) {
+            out << "  不及格";
+        }
+        out << '\n';
+    }
+
+    out << thin << '\n';
+    out << " 总分：" << scoreText(s.total())
+        << "    平均分：" << scoreText(s.average()) << '\n';
+
+    string rankLine = rankInfo;
+    if (rankLine.empty()) {
+        rankLine = "名次：未知";
+    } else {
+        const string p1 = "名次：";
+        const string p2 = "名次:";
+        const bool hasPrefix =
+            (rankLine.size() >= p1.size() &&
+             rankLine.compare(0, p1.size(), p1) == 0) ||
+            (rankLine.size() >= p2.size() &&
+             rankLine.compare(0, p2.size(), p2) == 0);
+        if (!hasPrefix) {
+            rankLine = p1 + rankLine;
+        }
+    }
+    out << " " << rankLine << '\n';
+    out << " 学业预警：" << (s.isWarning() ? "是" : "否") << '\n';
+
+    int best = s.bestCourse();
+    if (best < 0 || best >= COURSE_COUNT) best = 0;
+    out << " 优势科目：" << COURSE_NAMES[best] << '\n';
+    out << thick << '\n';
+
+    out.flush();
+    if (!out.good()) {
+        out.close();
+        message = "写出成绩单失败：" + path;
+        return false;
+    }
+    out.close();
+    if (out.fail()) {
+        message = "关闭成绩单文件失败：" + path;
+        return false;
+    }
+
+    message = "成绩单已导出到：" + path;
+    return true;
 }
 
 } // namespace ssm
