@@ -490,7 +490,9 @@ void doWarningRank(StudentList &list) {
     int normalShown = 0;
     int warningShown = 0;
     for (size_t i = 0; i < items.size(); ++i) {
-        if (i == 0 || compareStudent(*items[i], *items[i - 1], SortKey::TOTAL) < 0) {
+        // 只按总分判断是否换名次，同分共享名次；不能直接看 compareStudent 的值，
+        // 因为它在同分时还会比较学号，会把并列的名次拆开。
+        if (i == 0 || items[i - 1]->total() - items[i]->total() > 1e-9) {
             rank = static_cast<int>(i) + 1;
         }
         const Student &s = *items[i];

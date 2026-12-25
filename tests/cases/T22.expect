@@ -1,0 +1,7 @@
+│ 1     │ T002       │ TieTopB    │ One          │ 90.0     │ 0      │ 正常   │
+│ 1     │ T001       │ TieTopA    │ One          │ 90.0     │ 0      │ 正常   │
+│ 3     │ T004       │ TieMidB    │ Two          │ 80.0     │ 0      │ 正常   │
+│ 3     │ T003       │ TieMidA    │ Two          │ 80.0     │ 0      │ 正常   │
+│ 5     │ T005       │ LastNormal │ Two          │ 70.0     │ 0      │ 正常   │
+│ 6     │ T006       │ LowWarn    │ Three        │ 52.5     │ 3      │ 预警   │
+共 6 人，其中 1 人触发预警。
