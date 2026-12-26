@@ -86,6 +86,12 @@ int loadFromFile(const string &path, StudentList &list, string &message) {
 
     while (getline(in, line)) {
         ++lineNo;
+        if (lineNo == 1 && line.size() >= 3 &&
+            static_cast<unsigned char>(line[0]) == 0xEF &&
+            static_cast<unsigned char>(line[1]) == 0xBB &&
+            static_cast<unsigned char>(line[2]) == 0xBF) {
+            line.erase(0, 3);
+        }
         line = trim(line);
         if (line.empty() || line[0] == '#') continue;
 
