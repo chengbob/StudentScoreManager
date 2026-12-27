@@ -59,9 +59,24 @@ bool StudentList::append(const Student &s) {
 
 // 在指定下标插入（0 表示插在头部）
 bool StudentList::insertAt(int index, const Student &s) {
-    (void)index;
-    (void)s;
-    return false;
+    if (index < 0 || index > size_ || hasId(s.id)) {
+        return false;
+    }
+    Node *node = new Node(s);
+    if (index == 0) {
+        node->next = head_;
+        head_ = node;
+    } else {
+        Node *prev = at(index - 1);
+        if (prev == nullptr) {
+            delete node;
+            return false;
+        }
+        node->next = prev->next;
+        prev->next = node;
+    }
+    ++size_;
+    return true;
 }
 
 // 按学号查找
@@ -95,9 +110,24 @@ bool StudentList::hasId(const string &id) const {
 
 // 按学号删除
 bool StudentList::removeById(const string &id, Student &removed) {
-    (void)id;
-    (void)removed;
-    return false;
+    Node *prev = nullptr;
+    Node *cur = head_;
+    while (cur != nullptr && cur->data.id != id) {
+        prev = cur;
+        cur = cur->next;
+    }
+    if (cur == nullptr) {
+        return false; // 没找到
+    }
+    if (prev == nullptr) {
+        head_ = cur->next;
+    } else {
+        prev->next = cur->next;
+    }
+    removed = cur->data;
+    delete cur;
+    --size_;
+    return true;
 }
 
 // 比较两个学生（供排序使用）
@@ -184,13 +214,23 @@ void StudentList::sort(SortKey key, bool ascending) {
 
 // 撤销栈：压入一个被删除的学生
 void StudentList::pushDeleted(const Student &s) {
-    (void)s;
+    Node *node = new Node(s);
+    node->next = undoHead_;
+    undoHead_ = node;
+    ++undoSize_;
 }
 
 // 撤销栈：弹出最近删除的学生
 bool StudentList::popDeleted(Student &s) {
-    (void)s;
-    return false;
+    if (undoHead_ == nullptr) {
+        return false; // 撤销栈为空
+    }
+    Node *node = undoHead_;
+    undoHead_ = undoHead_->next;
+    s = node->data;
+    delete node;
+    --undoSize_;
+    return true;
 }
 
 } // namespace ssm
